@@ -7,15 +7,16 @@ type ButtonProps = {
   href?: string;
   variant?: "primary" | "secondary" | "ghost";
   type?: "button" | "submit" | "reset";
+  onClick?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
 };
 
 const baseClass =
-  "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold tracking-[0.01em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
 
 const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-sky-600 text-white shadow-sm hover:bg-sky-700",
-  secondary: "border border-slate-200 bg-white text-slate-900 hover:bg-slate-50",
-  ghost: "text-slate-700 hover:bg-slate-100",
+  primary: "btn-primary-grad",
+  secondary: "btn-outline-grad",
+  ghost: "btn-ghost-grad",
 };
 
 export function Button({
@@ -24,19 +25,20 @@ export function Button({
   href,
   variant = "primary",
   type = "button",
+  onClick,
 }: ButtonProps) {
   const classes = cn(baseClass, variants[variant], className);
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} onClick={onClick}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button type={type} className={classes}>
+    <button type={type} className={classes} onClick={onClick}>
       {children}
     </button>
   );

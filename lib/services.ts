@@ -1,18 +1,34 @@
-import { imageSlots } from "@/lib/images";
+import type { ImageSlot } from "@/lib/images";
+
+export const serviceIds = [
+  "consultation",
+  "designated-substance-sample-testing",
+  "designated-substance-surveys-dss",
+  "bin-rentals",
+  "designated-substance-disposal",
+  "asbestos-abatement",
+  "mold-remediation-and-abatement",
+  "lead-abatement",
+  "asbestos-management-programs-amp",
+] as const;
+
+export type ServiceId = (typeof serviceIds)[number];
 
 export type ServiceItem = {
-  slug: string;
+  slug: ServiceId;
   name: string;
+  category: "Abatement" | "Testing & Surveys" | "Disposal & Bins" | "Programs";
   summary: string;
   paragraphs: string[];
   bullets?: string[];
-  image: (typeof imageSlots.services)[keyof typeof imageSlots.services];
+  imageSlot: ImageSlot;
 };
 
 export const services: ServiceItem[] = [
   {
     slug: "consultation",
     name: "Consultation (Free On-Site Visitation)",
+    category: "Abatement",
     summary:
       "We take pride in our 24-hour work ethic with planned or emergency site-visits available upon immediate request. GT Abatement Inc. will gladly provide a free on-site visitation to provide suggestions for the right course of action regarding your asbestos, lead and mold related concerns.",
     paragraphs: [
@@ -20,22 +36,24 @@ export const services: ServiceItem[] = [
       "GT Abatement Inc. will gladly provide a free on-site visitation to provide suggestions for the right course of action regarding your asbestos, lead and mold related concerns.",
       "Communication and customer satisfaction are our number one priority. Contact one of our service experts today to book a site visit.",
     ],
-    image: imageSlots.services.consultation,
+    imageSlot: "services.consultation",
   },
   {
     slug: "designated-substance-sample-testing",
     name: "Designated Substance Sample Testing",
+    category: "Testing & Surveys",
     summary: "Contact us to discuss your project.",
     paragraphs: ["GT Abatement Inc. offers sampling services if you are unsure if:"],
     bullets: [
       "an area may contain mold spores within the air or upon surfaces.",
       "the presence of asbestos within the air or a select material that could potentially be disturbed during a removal process.",
     ],
-    image: imageSlots.services.sampleTesting,
+    imageSlot: "services.sampleTesting",
   },
   {
     slug: "designated-substance-surveys-dss",
     name: "Designated Substance Surveys (DSS)",
+    category: "Testing & Surveys",
     summary:
       "GT Abatement Inc. provides the conduct of surveys to determine the presence, if any, of Designated Substances and other hazardous materials in areas that will be disturbed and or removed.",
     paragraphs: [
@@ -50,11 +68,12 @@ export const services: ServiceItem[] = [
       "Acquire bulk samples of suspected ACM and commission such samples for asbestos determination utilizing the technique of polarized light microscopy (PLM) with dispersion staining.",
       "Prioritize areas requiring removal of asbestos.",
     ],
-    image: imageSlots.services.dss,
+    imageSlot: "services.dss",
   },
   {
     slug: "bin-rentals",
     name: "Bin Rentals",
+    category: "Disposal & Bins",
     summary:
       "GT Abatement Inc. is your source for quick and seamless bin rentals in a variety of sizes. Let’s get your hazardous waste taken care of!",
     paragraphs: [
@@ -64,11 +83,12 @@ export const services: ServiceItem[] = [
       "To find out which bin and size might be right for you, feel free to contact us to discuss the choices with one of our service experts.",
       "All other inquiries regarding time, weight, price, and type of waste can be explained through communication with our technicians in order to provide you with the perfect bin that's correctly suited for your project.",
     ],
-    image: imageSlots.services.binRentals,
+    imageSlot: "services.binRentals",
   },
   {
     slug: "designated-substance-disposal",
     name: "Designated Substance Disposal",
+    category: "Disposal & Bins",
     summary:
       "With GT Abatement Inc., from start to finish, you will know how your waste materials are being removed and hauled all under the same company.",
     paragraphs: [
@@ -82,11 +102,12 @@ export const services: ServiceItem[] = [
       "Here at GT Abatement Inc., we adhere to the stringent laws set out by the Ministry of Labour to ensure the safe containment and haulage of all our hazardous waste materials.",
       "For further inquiries regarding the specific laws and regulations required for any abatement company to handle hazardous waste legally, please feel free to contact one of our service experts.",
     ],
-    image: imageSlots.services.disposal,
+    imageSlot: "services.disposal",
   },
   {
     slug: "asbestos-abatement",
     name: "Asbestos Abatement (Type 1/2/3)",
+    category: "Abatement",
     summary:
       "We specialize in Type 1, Type 2 and Type 3 asbestos abatement as recognized by the Ministry of Environment.",
     paragraphs: [
@@ -103,11 +124,12 @@ export const services: ServiceItem[] = [
       "Encapsulation of the majority of the workspace with a variety of chambers for safe clean work must be formulated to adhere to type 3 abatement protocol.",
       "This type of abatement is more commonly found in commercial settings or large- scale demolition projects.",
     ],
-    image: imageSlots.services.asbestos,
+    imageSlot: "services.asbestos",
   },
   {
     slug: "mold-remediation-and-abatement",
     name: "Mold Remediation and Abatement",
+    category: "Abatement",
     summary:
       "Let GT Abatement Inc. help you rid your spaces of mold with our remediation services.",
     paragraphs: [
@@ -121,11 +143,12 @@ export const services: ServiceItem[] = [
       "Acting fast and effectively is the key to preventing the further spread of mold.",
       "Our technicians can quickly mitigate the recurrence of mold growth better than simple demolition alone due to the products we use and our encapsulation and drying methods.",
     ],
-    image: imageSlots.services.mold,
+    imageSlot: "services.mold",
   },
   {
     slug: "lead-abatement",
     name: "Lead Abatement",
+    category: "Abatement",
     summary:
       "GT Abatement Inc. uses strict processes to treat and remove lead from spaces and surfaces.",
     paragraphs: [
@@ -137,11 +160,12 @@ export const services: ServiceItem[] = [
       "Unfortunately, when the substance is disturbed through processes such as demolition and sanding to re-paint or general wear and tear, small lead particulates from the removed paint chips can become airborne.",
       "If you are unsure about the presence of lead within your home, or have questions regarding paints that may contain lead, feel free to contact one of our service experts. Site consultation and testing can shed light upon your lead concerns.",
     ],
-    image: imageSlots.services.lead,
+    imageSlot: "services.lead",
   },
   {
     slug: "asbestos-management-programs-amp",
     name: "Asbestos Management Programs (AMP)",
+    category: "Programs",
     summary:
       "The Asbestos Management Program (AMP) is a document that outlines the management and procedures regarding the presence of Asbestos Containing Materials (ACM), and is required for buildings that have or is reasonably suspected to have asbestos containing materials.",
     paragraphs: [
@@ -161,6 +185,6 @@ export const services: ServiceItem[] = [
       "Access to the building site in the event that more samples are required, and",
       "A list of staff, tenants and/or workers who would have access to the building site where ACM are present.",
     ],
-    image: imageSlots.services.amp,
+    imageSlot: "services.amp",
   },
 ];

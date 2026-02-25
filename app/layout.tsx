@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL, siteConfig } from "@/lib/site";
@@ -8,6 +9,7 @@ import { SITE_URL, siteConfig } from "@/lib/site";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/images/og/og-image.svg",
+        url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} website preview`,
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/images/og/og-image.svg"],
+    images: [`${SITE_URL}/opengraph-image`],
   },
   icons: {
     icon: "/images/logo/favicon.svg",
@@ -65,8 +67,11 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteHeader />
-        <main id="main-content">{children}</main>
+        <main id="main-content" className="pb-20 md:pb-0">
+          {children}
+        </main>
         <SiteFooter />
+        <MobileCtaBar />
       </body>
     </html>
   );

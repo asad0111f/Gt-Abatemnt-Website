@@ -1,6 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
 import { ChevronRight, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Photo } from "@/components/ui/photo";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { services } from "@/lib/services";
@@ -12,40 +12,31 @@ export function ServiceSections() {
       <SectionHeading
         title="Services Overview"
         description="Browse each service area below and contact us to discuss your project."
+        align="center"
       />
-
-      <div className="mb-10 flex flex-wrap gap-2">
-        {services.map((service) => (
-          <Link
-            key={service.slug}
-            href={`#${service.slug}`}
-            className="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
-          >
-            {service.name}
-          </Link>
-        ))}
-      </div>
 
       <div className="space-y-8">
         {services.map((service) => (
           <article
             key={service.slug}
             id={service.slug}
+            data-service-item
+            data-service-slug={service.slug}
             className="grid scroll-mt-24 gap-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 lg:grid-cols-[1.1fr_1.3fr]"
           >
-            <Image
-              src={service.image.src}
-              alt={service.image.alt}
-              width={service.image.width}
-              height={service.image.height}
-              className="h-64 w-full rounded-xl object-cover"
+            <Photo
+              slot={service.imageSlot}
+              className="h-64 w-full rounded-xl"
+              sizes="(max-width: 1024px) 100vw, 45vw"
             />
             <div>
-              <h2 className="text-xl font-semibold text-slate-900">{service.name}</h2>
-              <p className="mt-3 text-base text-slate-700">{service.summary}</p>
+              <h3 className="text-xl font-semibold text-slate-900">{service.name}</h3>
+              <p className="mt-3 max-w-prose text-base text-slate-700">{service.summary}</p>
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
                 {service.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph} className="max-w-prose">
+                    {paragraph}
+                  </p>
                 ))}
               </div>
               {service.bullets?.length ? (
@@ -62,19 +53,16 @@ export function ServiceSections() {
                 </ul>
               ) : null}
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact#contact-form"
-                  className="inline-flex rounded-full bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700"
-                >
+                <Button href="/contact#form">
                   Request a Site Visit
-                </Link>
-                <Link
+                </Button>
+                <a
                   href={siteConfig.phoneHref}
                   className="inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:text-sky-800"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   Call {siteConfig.phone}
-                </Link>
+                </a>
               </div>
             </div>
           </article>

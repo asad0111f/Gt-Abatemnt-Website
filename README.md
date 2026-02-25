@@ -30,9 +30,12 @@ npm run start
 ## Where to Edit Content
 
 - Company/site constants: `lib/site.ts`
+- Core page copy blocks: `lib/content.ts`
 - Service copy and structure: `lib/services.ts`
 - Image slot definitions: `lib/images.ts`
 - Shared metadata helpers: `lib/metadata.ts`
+
+`Website Text.pdf` is the source of truth for approved wording. Edit only `lib/content.ts` and `lib/services.ts` for copy updates.
 
 ## Where to Edit Images
 

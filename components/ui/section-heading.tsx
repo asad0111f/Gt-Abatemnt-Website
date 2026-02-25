@@ -20,16 +20,23 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-8 max-w-3xl",
+        "mb-10 max-w-3xl",
         align === "center" ? "mx-auto text-center" : "",
         className,
       )}
     >
-      <HeadingTag className="text-balance text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mb-3 block h-1 w-14 rounded-full bg-[image:var(--grad-primary)] shadow-[0_6px_16px_rgba(37,99,235,0.35)]",
+          align === "center" ? "mx-auto" : "",
+        )}
+      />
+      <HeadingTag className="text-balance text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
         {title}
       </HeadingTag>
       {description ? (
-        <p className="mt-3 text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="mt-4 text-pretty text-base leading-relaxed text-slate-700 md:text-lg">
           {description}
         </p>
       ) : null}

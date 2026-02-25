@@ -29,7 +29,7 @@ export function createPageMetadata({
       type: "website",
       images: [
         {
-          url: `${SITE_URL}/images/og/og-image.svg`,
+          url: `${SITE_URL}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} website preview image`,
@@ -40,7 +40,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/images/og/og-image.svg`],
+      images: [`${SITE_URL}/opengraph-image`],
     },
   };
 }
